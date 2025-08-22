@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Student List</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Subjects</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for roll, details in students.items() %}
+        <tr>
+            <td>{{ roll }}</td>
+            <td>{{ details.name }}</td>
+            <td>
+                <ul>
+                    {% for subject, score in details.subjects.items() %}
+                    <li>{{ subject }}: {{ score }}</li>
+                    {% endfor %}
+                </ul>
+                <form method="POST" action="{{ url_for('add_score', roll=roll) }}" class="d-flex">
+                    <input type="text" name="subject" placeholder="Subject" class="form-control me-2" required>
+                    <input type="number" name="score" placeholder="Score" class="form-control me-2" required>
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+            </td>
+            <td>
+                <a href="{{ url_for('remove_student', roll=roll) }}" class="btn btn-danger btn-sm">Remove</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

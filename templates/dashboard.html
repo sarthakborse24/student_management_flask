@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+
+{% for g in graphs %}
+<div class="mb-5">
+    {{ g|safe }}
+</div>
+{% endfor %}
+
+{% endblock %}
